@@ -1,0 +1,28 @@
+[package]
+name = "vps-docker-swarm-setup"
+version = "0.1.0"
+description = "Автоматическая настройка VPS под Docker Swarm"
+authors = ["you"]
+license = ""
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+ssh2 = { version = "0.9", features = ["vendored-openssl"] }
+ssh-key = { version = "0.6", features = ["rsa", "ed25519"] }
+rand = "0.8"
+base64 = "0.22"
+anyhow = "1.0"
+thiserror = "1.0"
+uuid = { version = "1.0", features = ["v4"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
